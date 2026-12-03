@@ -169,7 +169,7 @@ spec:
           stdin: true
           args:
             - |
-              REQUIRED_MEMLOCK_BYTES=8589934592 # 8GB
+              REQUIRED_MEMLOCK_BYTES=1073741824 # 1GiB
               function get_memlock_limit() {
                 cat /proc/self/limits | grep -F 'Max locked memory' | awk '{print $4}'
               }
@@ -207,7 +207,7 @@ spec:
 
               ## wait until memlock limits are changed by the helper container
               CURRENT_MEMLOCK_VALUE=$(get_memlock_limit)
-              echo "[Setup] current soft memlock limit: $CURRENT_MEMLOCK_VALUE (will wait for limits to be upgraded if below 8GB)" 1>&2
+              echo "[Setup] current soft memlock limit: $CURRENT_MEMLOCK_VALUE (will wait for limits to be upgraded if below 1GiB)" 1>&2
               while needs_memlock_setup; do
                 sleep 0.2
               done

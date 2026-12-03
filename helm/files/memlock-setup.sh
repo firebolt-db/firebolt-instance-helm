@@ -50,7 +50,7 @@ function wait_for_core_pid() {
   return 0
 }
 
-REQUIRED_MEMLOCK_BYTES=8589934592 # 8GB
+REQUIRED_MEMLOCK_BYTES=1073741824 # 1GiB
 function get_memlock_limit() {
   cat /proc/self/limits | grep -F 'Max locked memory' | awk '{print $4}'
 }
@@ -82,11 +82,11 @@ function adjust_memlock() {
   fi
 
   if [ "$CURRENT_MEMLOCK_VALUE" -ge "$REQUIRED_MEMLOCK_BYTES" ]; then
-    echo "[Setup] current memlock limit ($CURRENT_MEMLOCK_VALUE bytes) is already sufficient (>= 8GB). No change needed." 1>&2
+    echo "[Setup] current memlock limit ($CURRENT_MEMLOCK_VALUE bytes) is already sufficient (>= 1GiB). No change needed." 1>&2
     return 0
   fi
 
-  echo "[Setup] current limit ($CURRENT_MEMLOCK_VALUE bytes) is below required 8GB, setting a higher limit" 1>&2
+  echo "[Setup] current limit ($CURRENT_MEMLOCK_VALUE bytes) is below required 1GiB, setting a higher limit" 1>&2
 
   if prlimit --pid $CORE_PID --memlock=$REQUIRED_MEMLOCK_BYTES:$REQUIRED_MEMLOCK_BYTES; then
     echo "[Setup] successfully set memlock limit for PID $CORE_PID" 1>&2
