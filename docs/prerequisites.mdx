@@ -14,7 +14,7 @@ This page lists what you need in place before you install the chart.
 
 ## Engine node requirements
 
-Engine pods inherit their locked-memory (`memlock`) limit from the node's container runtime, and engines need at least **8 GiB**. Engines lock memory for `io_uring` at startup. The default on many managed node images, around 8 MiB, is far too low. When the limit is too low, the engine crashes during startup with an error like this:
+Engine pods inherit their locked-memory (`memlock`) limit from the node's container runtime, and an engine pins about **480 MiB** of memory for `io_uring` at startup at default settings: two buffer pools of 4096 buffers of 61,440 bytes each, one for sending and one for receiving shuffle data. The kernel counts this memory against the `memlock` limit, so the limit must be at least 480 MiB (503316480 bytes) per engine. The limit is accounted per user, not per pod: engines that run as the same user on a node share one budget, so a node that hosts N engines needs at least N × 480 MiB. The amount grows if you increase the shuffle transport buffer settings. The kernel also releases a stopped engine's pinned memory asynchronously, so leave some headroom if engines restart frequently. We recommend `infinity`, which removes the need to size the limit. The default on many managed node images, around 8 MiB, is far too low. When the limit is too low, the engine crashes during startup with an error like this:
 
 ```text
 io_uring_register_buffers ... Cannot allocate memory
@@ -30,7 +30,7 @@ When you set `engineSpec.memlockSetup: false`, the sidecar is gone and every nod
 LimitMEMLOCK=infinity
 ```
 
-`infinity` is simplest. A bounded value such as `LimitMEMLOCK=8G` also works, as long as it is at least 8 GiB. After you write the drop-in, reload systemd, restart `containerd`, and confirm the limit:
+`infinity` is simplest and what we recommend. A bounded value also works if it covers the requirement above. For example, `LimitMEMLOCK=2G` fits four engines at default settings. After you write the drop-in, reload systemd, restart `containerd`, and confirm the limit:
 
 ```bash
 # Reload unit files so systemd picks up the drop-in.
