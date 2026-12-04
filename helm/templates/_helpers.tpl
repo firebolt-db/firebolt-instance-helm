@@ -375,6 +375,22 @@ Usage: {{ include "fbinstance.engineTlsDnsNames" . }}
 {{- end -}}
 
 {{/*
+Memlock limit for the memlock-setup sidecar, as 'unlimited' or a number of bytes.
+Accepts 'unlimited', a plain number of bytes, or a number with a Ki, Mi, Gi or Ti suffix.
+*/}}
+{{- define "fbinstance.memlockBytes" -}}
+{{- $v := toString . -}}
+{{- if eq $v "unlimited" -}}
+unlimited
+{{- else if regexMatch "^[0-9]+(Ki|Mi|Gi|Ti)?$" $v -}}
+{{- $mult := dict "" 1 "Ki" 1024 "Mi" 1048576 "Gi" 1073741824 "Ti" 1099511627776 -}}
+{{- mul (int64 (regexReplaceAll "[^0-9]" $v "")) (get $mult (regexReplaceAll "[0-9]" $v "")) -}}
+{{- else -}}
+{{- fail (printf "engineSpec.memlockLimit must be \"unlimited\" or a size such as 4Gi, got %q" $v) -}}
+{{- end -}}
+{{- end }}
+
+{{/*
 Memlock setup sidecar script — loaded from files/memlock-setup.sh
 */}}
 {{- define "fbinstance.memlockSetupScript" -}}

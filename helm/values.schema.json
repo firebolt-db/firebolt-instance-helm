@@ -36,6 +36,10 @@
             }
           }
         },
+        "memlockLimit": {
+          "type": ["string", "integer"],
+          "pattern": "^(unlimited|[0-9]+(Ki|Mi|Gi|Ti)?)$"
+        },
         "uiSidecarImage": {
           "type": "object",
           "properties": {

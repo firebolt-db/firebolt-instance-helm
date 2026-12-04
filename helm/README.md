@@ -40,7 +40,8 @@ Firebolt Instance on Kubernetes — Envoy gateway, metadata, auth, and engines
 | engineSpec.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | engineSpec.image.repository | string | `"oci.firebolt.io/firebolt-db/engine"` | Container repository for the Firebolt engine image. |
 | engineSpec.image.tag | string | `""` | Image tag. Defaults to `Chart.appVersion` when empty. |
-| engineSpec.memlockSetup | bool | `false` | When true, a memlock-setup init container is added to configure memory locking limits. |
+| engineSpec.memlockLimit | string | `"unlimited"` | Locked-memory limit the `memlock-setup` sidecar sets: `unlimited`, or a size in bytes or with a `Ki`, `Mi`, `Gi` or `Ti` suffix, for example `4Gi`. Only used when `memlockSetup` is true. An engine pins about 480 MiB at default settings, and engines running as the same user on a node share one budget, so a bounded value must cover 480 MiB times the number of engines on the node. |
+| engineSpec.memlockSetup | bool | `false` | When true, a `memlock-setup` sidecar raises the engine process's locked-memory (`memlock`) limit to `memlockLimit` if the node's limit is lower. Needs `podSecurityContext.runAsNonRoot`. Leave it false when the nodes already provide the limit. |
 | engineSpec.nodeHostSuffix | string | `".cluster.local"` | Suffix appended after `.svc` in node FQDNs in `config.yaml`. |
 | engineSpec.nodeSelector | object | `{}` | Node selector for engine pod scheduling. |
 | engineSpec.podSecurityContext | object | {} | Pod-level security context for engine pods. |
