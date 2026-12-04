@@ -169,6 +169,7 @@ spec:
           stdin: true
           args:
             - |
+              REQUIRED_MEMLOCK_BYTES={{ include "fbinstance.memlockBytes" $.Values.engineSpec.memlockLimit }}
               function get_memlock_limit() {
                 cat /proc/self/limits | grep -F 'Max locked memory' | awk '{print $4}'
               }
@@ -178,6 +179,9 @@ spec:
                 local CURRENT_MEMLOCK_VALUE=$(get_memlock_limit)
 
                 if [ "$CURRENT_MEMLOCK_VALUE" = "unlimited" ]; then
+                  return 1
+                fi
+                if [ "$REQUIRED_MEMLOCK_BYTES" != "unlimited" ] && [ "$CURRENT_MEMLOCK_VALUE" -ge "$REQUIRED_MEMLOCK_BYTES" ]; then
                   return 1
                 fi
 
@@ -203,7 +207,7 @@ spec:
 
               ## wait until memlock limits are changed by the helper container
               CURRENT_MEMLOCK_VALUE=$(get_memlock_limit)
-              echo "[Setup] current soft memlock limit: $CURRENT_MEMLOCK_VALUE (will wait for limits to be upgraded if not unlimited)" 1>&2
+              echo "[Setup] current soft memlock limit: $CURRENT_MEMLOCK_VALUE (will wait for limits to be upgraded if below $REQUIRED_MEMLOCK_BYTES)" 1>&2
               while needs_memlock_setup; do
                 sleep 0.2
               done
@@ -399,6 +403,8 @@ spec:
               valueFrom:
                 fieldRef:
                   fieldPath: metadata.uid
+            - name: REQUIRED_MEMLOCK_BYTES
+              value: {{ include "fbinstance.memlockBytes" $.Values.engineSpec.memlockLimit | quote }}
             - name: FB_AWS_EC2_METADATA_CLIENT_ENABLED
               value: "true"
           command: ["/bin/bash", "-c"]

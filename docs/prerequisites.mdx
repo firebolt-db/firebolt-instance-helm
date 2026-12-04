@@ -20,9 +20,9 @@ Engine pods inherit their locked-memory (`memlock`) limit from the node's contai
 io_uring_register_buffers ... Cannot allocate memory
 ```
 
-By default the chart provides this limit for you. With `engineSpec.memlockSetup: true` (the default), the chart injects a `memlock-setup` sidecar that raises the engine pod's `memlock` limit at runtime, so no node configuration is required. See [Memlock-setup sidecar](./security#memlock-setup-sidecar).
+The chart can provide this limit for you. With `engineSpec.memlockSetup: true`, which is off by default, the chart injects a `memlock-setup` sidecar that raises the engine process's `memlock` limit at runtime, so no node configuration is required. The sidecar sets `engineSpec.memlockLimit`, which defaults to `unlimited`. You can set a bounded value instead, such as `4Gi`, as long as it covers about 480 MiB for every engine that runs as the same user on a node. See [Memlock-setup sidecar](./security#memlock-setup-sidecar).
 
-When you set `engineSpec.memlockSetup: false`, the sidecar is gone and every node that runs an engine must provide the limit itself. The rest of this section covers that path. Raise `memlock` on the container runtime (`containerd`) with a systemd drop-in:
+When `engineSpec.memlockSetup` is `false`, which is the default, there is no sidecar and every node that runs an engine must provide the limit itself. The rest of this section covers that path. Raise `memlock` on the container runtime (`containerd`) with a systemd drop-in:
 
 ```ini
 # /etc/systemd/system/containerd.service.d/memlock.conf

@@ -29,8 +29,10 @@ engineSpec:
   # -- When true, a readiness probe is added to the core container.
   readiness: true
 
-  # -- When true, a memlock-setup init container is added to configure memory locking limits.
+  # -- When true, a `memlock-setup` sidecar raises the engine process's locked-memory (`memlock`) limit to `memlockLimit` if the node's limit is lower. Needs `podSecurityContext.runAsNonRoot`. Leave it false when the nodes already provide the limit.
   memlockSetup: false
+  # -- Locked-memory limit the `memlock-setup` sidecar sets: `unlimited`, or a size in bytes or with a `Ki`, `Mi`, `Gi` or `Ti` suffix, for example `4Gi`. Only used when `memlockSetup` is true. An engine pins about 480 MiB at default settings, and engines running as the same user on a node share one budget, so a bounded value must cover 480 MiB times the number of engines on the node.
+  memlockLimit: unlimited
   # -- Pod-level security context for engine pods.
   # @default -- {}
   podSecurityContext:
