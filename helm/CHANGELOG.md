@@ -12,6 +12,18 @@ chore(deps): bump amazon/aws-cli from 2.35.2 to 2.35.3 (#1)
 
 # Changelog
 
+## [0.5.0](https://github.com/firebolt-db/firebolt-instance-helm/compare/0.4.1...0.5.0) (2026-12-04)
+
+
+### Features
+
+* **memlock:** make the sidecar's memlock limit configurable and default to unlimited (KUBE-776) ([#164](https://github.com/firebolt-db/firebolt-instance-helm/issues/164)) ([2435179](https://github.com/firebolt-db/firebolt-instance-helm/commit/2435179cadf4a249f0c7aad072ad8d15b081a2b0))
+
+
+### Dependencies
+
+* **deps:** bump packdb appVersion to release-5.0.0-pre.0.20261129211559.4302a8d2391f ([#153](https://github.com/firebolt-db/firebolt-instance-helm/issues/153)) ([156895e](https://github.com/firebolt-db/firebolt-instance-helm/commit/156895ef2750d1becdfd4f5c392c4c7409a4d9a2))
+
 ## [0.4.1](https://github.com/firebolt-db/firebolt-instance-helm/compare/0.4.0...0.4.1) (2026-11-20)
 
 
