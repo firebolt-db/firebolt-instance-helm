@@ -10,11 +10,13 @@ This page documents the chart's Prometheus metrics surface.
 
 | Component | Port | Port name | Path | What it exposes |
 | --- | --- | --- | --- | --- |
-| Engine pods | 9090 | `metrics` | `/metrics` | Firebolt engine gauges, including `firebolt_running_queries` and `firebolt_suspended_queries`. |
+| Engine pods | 9090 | `metrics` | `/metrics` | Firebolt Engine metrics, including `firebolt_running_queries`, `firebolt_suspended_queries`, `firebolt_auto_stop_idle_seconds`, and per-table CDC ingest metrics (`firebolt_cdc_*`, see [CDC tables](https://docs.firebolt.io/guides/change-data-capture/cdc-tables#prometheus-metrics)). |
 | Gateway pods (Envoy) | 9090 (configurable) | `metrics` | `/stats/prometheus` | Envoy connection, request, and cluster stats, proxied from the admin interface by a read-only stats listener. |
 | Metadata Service | n/a | n/a | n/a | The Metadata Service does not currently expose a Prometheus endpoint. |
 
 The gateway metrics port defaults to 9090 and is configurable through `gateway.metricsPort` in `values.yaml`.
+
+`firebolt_auto_stop_idle_seconds` reports how long the Engine node has run no auto-stop-eligible query. It reports `0` while such a query runs on the node, including a stage of a distributed query that another node received. A canceled query stops counting at once, even while it is still unwinding, so a stuck canceled query does not hold the gauge at `0`. Otherwise, the gauge reports the seconds since the last eligible query finished or was canceled, or since the Engine process started when no eligible query has run. Queries that clients send are eligible by default. Health probes and the Engine's own internal queries, such as auto-vacuum, do not reset it.
 
 ## Scrape with the Prometheus Operator
 
