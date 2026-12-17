@@ -55,7 +55,7 @@ Confirm that the Metadata Service connected to the external PostgreSQL:
 
 ```bash
 # Inspect the Metadata Service logs for PostgreSQL connection lines.
-kubectl -n firebolt logs deployment/firebolt-metadata-service | grep -i postgres
+kubectl -n firebolt logs statefulset/firebolt-metadata-service | grep -i postgres
 ```
 
 ## Caveats

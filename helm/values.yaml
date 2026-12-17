@@ -191,7 +191,7 @@ metadata:
     # -- Log level for the metadata service.
     log_level: "information"
 
-  # -- Deployment-level settings for the metadata service.
+  # -- Workload-level settings for the metadata service.
   # @default -- {}
   deployment:
     # -- Termination grace period in seconds.

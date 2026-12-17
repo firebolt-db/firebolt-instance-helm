@@ -71,7 +71,7 @@ The chart pulls whatever image you supply via `engineSpec.image.repository`, `me
 
 ### Admission-time enforcement
 
-The chart has no controller and no admission webhook. Once `helm install` has rendered the manifests, subsequent edits to the resulting objects (engine StatefulSet pod template, metadata Deployment, gateway Deployment) are not reconciled back to the chart-rendered state. Platform teams that need drift correction should treat the `firebolt-instance` install as input to GitOps (Argo CD, Flux) and rely on the GitOps controller for drift.
+The chart has no controller and no admission webhook. Once `helm install` has rendered the manifests, subsequent edits to the resulting objects (engine StatefulSet pod template, metadata StatefulSet, gateway Deployment) are not reconciled back to the chart-rendered state. Platform teams that need drift correction should treat the `firebolt-instance` install as input to GitOps (Argo CD, Flux) and rely on the GitOps controller for drift.
 
 <Note>
 The Firebolt Kubernetes Operator provides continuous reconciliation and admission-time validation natively. When drift correction or admission-time guardrails are a primary requirement, see the [operator upgrade path](./operator-upgrade-path).
@@ -86,7 +86,7 @@ When `postgresql.credentials.existingSecret` is empty, the chart generates a Sec
 - The Secret holds three base64-encoded keys: `username`, `password`, and `database`.
 - The password is sourced (in order): an explicit `postgresql.password` value, the existing Secret's `password` key on a `helm upgrade`, or a freshly generated 24-character alphanumeric value (`randAlphaNum 24`) on a clean install.
 - The chart never rotates the password.
-- The Metadata Service Deployment loads the credentials by mounting the Secret at `postgresql.credentials.mountPath`.
+- The Metadata Service StatefulSet loads the credentials by mounting the Secret at `postgresql.credentials.mountPath`.
 - When `postgresql.local_enabled: true`, the bundled PostgreSQL StatefulSet also reads this generated Secret.
 
 To use a Secret you create yourself, use an external PostgreSQL database and set `postgresql.local_enabled: false` with `postgresql.credentials.existingSecret`.
