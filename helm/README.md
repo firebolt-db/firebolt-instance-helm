@@ -1,6 +1,6 @@
 # firebolt-instance
 
-![Version: 0.4.1](https://img.shields.io/badge/Version-0.4.1-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: release-5.0.0-pre.0.20261212112013.0e238db8f559](https://img.shields.io/badge/AppVersion-release--5.0.0--pre.0.20261212112013.0e238db8f559-informational?style=flat-square)
+![Version: 0.5.0](https://img.shields.io/badge/Version-0.5.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: release-5.0.0-pre.0.20261212112013.0e238db8f559](https://img.shields.io/badge/AppVersion-release--5.0.0--pre.0.20261212112013.0e238db8f559-informational?style=flat-square)
 
 Firebolt Instance on Kubernetes — Envoy gateway, metadata, auth, and engines
 
@@ -110,7 +110,7 @@ Firebolt Instance on Kubernetes — Envoy gateway, metadata, auth, and engines
 | gateway.service.type | string | `"ClusterIP"` | Service type. One of `ClusterIP`, `LoadBalancer`, or `NodePort`. |
 | imagePullSecrets | list | `[]` | Registry credentials. Must be a pre-created docker-registry Secret in the deployment namespace. Leave empty if nodes have ambient registry access (e.g. node IAM role). |
 | metadata | object | {} | Metadata service configuration. |
-| metadata.deployment | object | {} | Deployment-level settings for the metadata service. |
+| metadata.deployment | object | {} | Workload-level settings for the metadata service. |
 | metadata.deployment.terminationGracePeriodSeconds | int | `30` | Termination grace period in seconds. |
 | metadata.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | metadata.image.repository | string | `"ghcr.io/firebolt-db/metadata"` | Container repository for the metadata service image. |
