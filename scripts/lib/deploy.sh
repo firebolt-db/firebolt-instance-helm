@@ -303,7 +303,7 @@ EOF
   set_phase rollout rollout_timeout
   kubectl -n "${namespace}" get statefulset,deployment
   wait_rollout "${namespace}" "statefulset/${release}-metadata-pg"
-  wait_rollout "${namespace}" "deployment/${release}-metadata-service"
+  wait_rollout "${namespace}" "statefulset/${release}-metadata-service"
   wait_rollout "${namespace}" "deployment/${release}-gateway"
   wait_rollout "${namespace}" "statefulset/${release}-engine-${engine}-node-0" "900s"
 

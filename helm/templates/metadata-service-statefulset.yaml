@@ -1,6 +1,9 @@
 {{- $pgSecretName := .Values.postgresql.credentials.existingSecret | default (printf "%s-metadata-postgres-creds" (include "fbinstance.fullname" .)) }}
+# A StatefulSet, with no volume claims: the service is the only writer of its
+# PostgreSQL catalog, and a StatefulSet replaces a pod only once the old one
+# is gone, on a rollout and after a node failure alike.
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: {{ include "fbinstance.fullname" . }}-metadata-service
   namespace: {{ .Release.Namespace }}
@@ -9,15 +12,13 @@ metadata:
     firebolt/component: metadata-service
 spec:
   replicas: 1
+  serviceName: {{ include "fbinstance.fullname" . }}-metadata-service
   selector:
     matchLabels:
       {{- include "fbinstance.selectorLabels" . | nindent 6 }}
       firebolt/component: metadata-service
-  strategy:
+  updateStrategy:
     type: RollingUpdate
-    rollingUpdate:
-      maxUnavailable: 1
-      maxSurge: 0
   template:
     metadata:
       annotations:
