@@ -1,6 +1,6 @@
 # firebolt-instance
 
-![Version: 0.5.0](https://img.shields.io/badge/Version-0.5.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: release-5.0.0-pre.0.20261212112013.0e238db8f559](https://img.shields.io/badge/AppVersion-release--5.0.0--pre.0.20261212112013.0e238db8f559-informational?style=flat-square)
+![Version: 0.5.0](https://img.shields.io/badge/Version-0.5.0-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: release-5.0.0-pre.0.20261221081559.ca4f4c838e02](https://img.shields.io/badge/AppVersion-release--5.0.0--pre.0.20261221081559.ca4f4c838e02-informational?style=flat-square)
 
 Firebolt Instance on Kubernetes — Envoy gateway, metadata, auth, and engines
 
